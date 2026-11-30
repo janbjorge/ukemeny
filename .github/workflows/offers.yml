@@ -4,8 +4,9 @@ name: Offers
 
 on:
   schedule:
-    # 06:00 UTC: 07:00 in Norway in winter, 08:00 in summer
-    - cron: "0 6 * * 1"
+    # 01:17 UTC: 02:17 in Norway in winter, 03:17 in summer. The week's catalogs run from Monday 00:00 in Norway.
+    # Off the hour: GitHub delays, and under load drops, scheduled runs at the start of the hour.
+    - cron: "17 1 * * 1"
   workflow_dispatch:
 
 permissions:
